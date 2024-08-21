@@ -1392,23 +1392,21 @@ Expression semanticTraits(TraitsExp e, Scope* sc)
         }
         else if (s)
         {
-            // @@@DEPRECATION 2.100.2
             if (auto fd = s.isFuncDeclaration())
             {
                 if (fd.overnext)
                 {
-                    eSink.deprecation(e.loc, "`__traits(getAttributes)` may only be used for individual functions, not the overload set `%s`", fd.toErrMsg());
-                    eSink.deprecationSupplemental(e.loc, "the result of `__traits(getOverloads)` may be used to select the desired function to extract attributes from");
+                    eSink.error(e.loc, "`__traits(getAttributes)` may only be used for individual functions, not the overload set `%s`", fd.toErrMsg());
+                    eSink.errorSupplemental(e.loc, "the result of `__traits(getOverloads)` may be used to select the desired function to extract attributes from");
                 }
             }
 
-            // @@@DEPRECATION 2.100.2
             if (auto td = s.isTemplateDeclaration())
             {
                 if (td.overnext)
                 {
-                    eSink.deprecation(e.loc, "`__traits(getAttributes)` may only be used for individual functions, not the overload set `%s`", td.ident.toErrMsg());
-                    eSink.deprecationSupplemental(e.loc, "the result of `__traits(getOverloads)` may be used to select the desired function to extract attributes from");
+                    eSink.error(e.loc, "`__traits(getAttributes)` may only be used for individual functions, not the overload set `%s`", td.ident.toErrMsg());
+                    eSink.errorSupplemental(e.loc, "the result of `__traits(getOverloads)` may be used to select the desired function to extract attributes from");
                 }
             }
             if (s.isImport())
