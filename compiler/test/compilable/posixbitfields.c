@@ -157,3 +157,90 @@ _Static_assert(sizeof(struct {
     unsigned b: 23;
     unsigned c: 1;
 }) == sizeof(unsigned), "8 23 1");
+
+// patterns from sqlite3's Index and SrcItem.fg structs: a byte field
+// followed by a run of single-bit unsigned bitfields
+
+struct IndexFlags {
+    unsigned char onError;
+    unsigned idxType:2;
+    unsigned bUnordered:1;
+    unsigned uniqNotNull:1;
+    unsigned isResized:1;
+    unsigned isCovering:1;
+    unsigned noSkipScan:1;
+    unsigned hasStat1:1;
+    unsigned bNoQuery:1;
+    unsigned bAscKeyBug:1;
+    unsigned bHasVCol:1;
+    unsigned bHasExpr:1;
+};
+_Static_assert(sizeof(struct IndexFlags) == 4, "IndexFlags size");
+_Static_assert(_Alignof(struct IndexFlags) == 4, "IndexFlags align");
+
+struct SrcItemFg {
+    unsigned char jointype;
+    unsigned notIndexed :1;
+    unsigned isIndexedBy :1;
+    unsigned isSubquery :1;
+    unsigned isTabFunc :1;
+    unsigned isCorrelated :1;
+    unsigned isMaterialized:1;
+    unsigned viaCoroutine :1;
+    unsigned isRecursive :1;
+    unsigned fromDDL :1;
+    unsigned isCte :1;
+    unsigned notCte :1;
+    unsigned isUsing :1;
+    unsigned isOn :1;
+    unsigned isSynthUsing :1;
+    unsigned isNestedFrom :1;
+    unsigned rowidUsed :1;
+    unsigned fixedSchema :1;
+    unsigned hadSchema :1;
+    unsigned fromExists :1;
+};
+_Static_assert(sizeof(struct SrcItemFg) == 4, "SrcItemFg size");
+_Static_assert(_Alignof(struct SrcItemFg) == 4, "SrcItemFg align");
+
+// from sqlite3InitInfo: a 4-byte field, two bytes, then a bitfield run
+struct InitInfo {
+    unsigned newTnum;
+    unsigned char iDb;
+    unsigned char busy;
+    unsigned orphanTrigger : 1;
+    unsigned imposterTable : 2;
+    unsigned reopenMemdb : 1;
+};
+_Static_assert(sizeof(struct InitInfo) == 8, "InitInfo size");
+_Static_assert(_Alignof(struct InitInfo) == 4, "InitInfo align");
+
+// from sqlite3's Column struct: a pointer, then a bitfield run, then
+// more ordinary fields; sizeof scales with pointer size, not hardcoded
+struct Column {
+    char *zCnName;
+    unsigned notNull :4;
+    unsigned eCType :4;
+    char affinity;
+    unsigned char szEst;
+    unsigned char hName;
+    unsigned short iDflt;
+    unsigned short colFlags;
+};
+_Static_assert(sizeof(struct Column) == sizeof(char*) + 8, "Column size");
+_Static_assert(_Alignof(struct Column) == sizeof(char*), "Column align");
+
+// from sqlite3's ExprList_item.fg struct: a byte, then a bitfield run
+struct ExprListItemFg {
+    unsigned char sortFlags;
+    unsigned eEName :2;
+    unsigned done :1;
+    unsigned reusable :1;
+    unsigned bSorterRef :1;
+    unsigned bNulls :1;
+    unsigned bUsed :1;
+    unsigned bUsingTerm:1;
+    unsigned bNoExpand: 1;
+};
+_Static_assert(sizeof(struct ExprListItemFg) == 4, "ExprListItemFg size");
+_Static_assert(_Alignof(struct ExprListItemFg) == 4, "ExprListItemFg align");
