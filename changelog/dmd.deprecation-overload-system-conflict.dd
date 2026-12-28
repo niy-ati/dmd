@@ -1,0 +1,11 @@
+An error is now issued when overloading functions that differ only by explicit vs. implicit `@system`
+
+This is the same conflict as overloading on `extern(C)`/`extern(D)` linkage
+alone, just for the case where two overloads only differ by one being
+explicitly marked `@system` and the other implicitly `@system`. This used to
+give a deprecation, it is now an error:
+
+-------
+extern(D) int ambig(int a) { return 0; }
+extern(D) int ambig(int a) @system { return 1; } // Error: function `ambig` cannot overload `extern(D)` function at ...
+-------
