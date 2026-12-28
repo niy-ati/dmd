@@ -1,0 +1,16 @@
+An error is now issued for an `asm` statement marked `@safe`
+
+Inline assembly can't be verified memory-safe, so marking an `asm` block
+`@safe` never made sense, use `@system` or `@trusted` instead. This used to
+give a deprecation, it is now an error:
+
+-------
+@safe void* foo()
+{
+    asm @safe // Error: `asm` statement cannot be marked `@safe`, use `@system` or `@trusted` instead
+    {
+        mov [RIP], 0;
+    }
+    ...
+}
+-------

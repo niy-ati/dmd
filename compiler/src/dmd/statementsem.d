@@ -3878,12 +3878,9 @@ Statement statementSemanticVisit(Statement s, Scope* sc)
             eSink.error(cas.loc, "`asm` statement is assumed to be impure - mark it with `pure` if it is not");
         if (!(cas.stc & STC.nogc) && sc.setGC(sc.func, cas.loc, "executing an `asm` statement without `@nogc` annotation"))
             eSink.error(cas.loc, "`asm` statement is assumed to use the GC - mark it with `@nogc` if it does not");
-        // @@@DEPRECATED_2.114@@@
-        // change deprecation() to error(), add `else` and remove `| STC.safe`
-        // to turn deprecation into an error when deprecation cycle is over
         if (cas.stc & STC.safe)
-            eSink.deprecation(cas.loc, "`asm` statement cannot be marked `@safe`, use `@system` or `@trusted` instead");
-        if (!(cas.stc & (STC.trusted | STC.safe)))
+            eSink.error(cas.loc, "`asm` statement cannot be marked `@safe`, use `@system` or `@trusted` instead");
+        else if (!(cas.stc & STC.trusted))
         {
             sc.setUnsafe(false, cas.loc, "executing an `asm` statement without `@trusted` annotation");
         }
