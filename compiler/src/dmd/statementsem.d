@@ -4328,10 +4328,8 @@ void catchSemantic(Catch c, Scope* sc)
     assert(c.type);
     if (!c.type.isNaked && !c.type.isConst())
     {
-        // @@@DEPRECATED_2.115@@@
-        // Deprecated in 2.105, change into an error & uncomment assign in 2.115
-        eSink.deprecation(c.loc, "can only catch mutable or const qualified types, not `%s`", c.type.toErrMsg());
-        //c.errors = true;
+        eSink.error(c.loc, "can only catch mutable or const qualified types, not `%s`", c.type.toErrMsg());
+        c.errors = true;
     }
     c.type = c.type.typeSemantic(c.loc, sc);
     if (c.type == Type.terror)

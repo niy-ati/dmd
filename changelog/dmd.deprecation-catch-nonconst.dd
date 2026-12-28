@@ -1,0 +1,15 @@
+An error is now issued for catching a non-mutable, non-const qualified exception type
+
+Catching by `immutable`, `shared`, or `inout` doesn't make sense, since an
+exception object is never any of those. This used to give a deprecation, it
+is now an error:
+
+-------
+try
+{
+    throw new Exception("");
+}
+catch (immutable Exception e) // Error: can only catch mutable or const qualified types, not `immutable(Exception)`
+{
+}
+-------
