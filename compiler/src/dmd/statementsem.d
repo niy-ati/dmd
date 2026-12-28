@@ -753,13 +753,7 @@ Statement statementSemanticVisit(Statement s, Scope* sc)
             CommaExp.allow(fs.increment);
             fs.increment = fs.increment.expressionSemantic(sc);
             fs.increment = resolveProperties(sc, fs.increment);
-            // @@@DEPRECATED_2.112@@@
-            // remove gagging and deprecation() to turn deprecation into an error when
-            // deprecation cycle is over
-            const olderrors = global.startGagging();
             discardValue(fs.increment);
-            if (global.endGagging(olderrors))
-                eSink.deprecation(fs.increment.loc, "`%s` has no effect", fs.increment.toErrMsg());
             if (checkNonAssignmentArrayOp(fs.increment))
                 fs.increment = ErrorExp.get();
             fs.increment = fs.increment.optimize(WANTvalue);

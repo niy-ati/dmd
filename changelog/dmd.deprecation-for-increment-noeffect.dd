@@ -1,0 +1,11 @@
+An error is now issued for a `for` loop increment expression with no effect
+
+Every other statement with no effect is already an error, `for`'s own
+increment clause was the one place this was still only a deprecation. This
+used to give a deprecation, it is now an error:
+
+-------
+for (int i; i < 10; i) // Error: `i` has no effect
+{
+}
+-------
