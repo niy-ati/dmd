@@ -1,0 +1,11 @@
+An error is now issued for an `is`/`!is` identity comparison involving a static array
+
+A static array implicitly coerces to a slice for `is`/`!is`, so the
+comparison silently became a reference comparison of two temporary slices
+instead of a value or address comparison, rarely what was meant. This used
+to give a deprecation, it is now an error:
+
+-------
+char[30] a, b;
+assert(a !is b); // Error: identity comparison of static arrays implicitly coerces them to slices, which are compared by reference
+-------
