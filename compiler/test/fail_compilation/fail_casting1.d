@@ -100,8 +100,8 @@ fail_compilation/fail_casting1.d(129): Error: cannot cast expression `p` of type
 fail_compilation/fail_casting1.d(133): Error: cannot cast expression `fp` of type `int function()` to `int delegate()`
 fail_compilation/fail_casting1.d(134): Error: cannot cast expression `fp` of type `int function()` to `int[]`
 fail_compilation/fail_casting1.d(137): Error: cannot cast expression `fp` of type `int function()` to `typeof(null)`
-fail_compilation/fail_casting1.d(139): Deprecation: casting from int delegate() to int* is deprecated
-fail_compilation/fail_casting1.d(140): Deprecation: casting from int delegate() to int function() is deprecated
+fail_compilation/fail_casting1.d(139): Error: cannot cast expression `dg` of type `int delegate()` to `int*`
+fail_compilation/fail_casting1.d(140): Error: cannot cast expression `dg` of type `int delegate()` to `int function()`
 fail_compilation/fail_casting1.d(142): Error: cannot cast expression `dg` of type `int delegate()` to `int[]`
 fail_compilation/fail_casting1.d(143): Error: cannot cast expression `dg` of type `int delegate()` to `int[int]`
 fail_compilation/fail_casting1.d(144): Error: cannot cast expression `dg` of type `int delegate()` to `fail_casting1.C`

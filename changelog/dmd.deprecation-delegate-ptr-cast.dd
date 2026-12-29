@@ -1,0 +1,12 @@
+An error is now issued for casting a delegate to a pointer or function pointer
+
+A delegate is a fat pointer (context pointer + function pointer), so casting
+it straight to a thin pointer silently dropped the context, usually not what
+was meant. Use `dg.ptr` or `dg.funcptr` instead. This used to give a
+deprecation, it is now an error:
+
+-------
+void delegate() dg;
+auto p = cast(void*) dg; // Error: cannot cast expression `dg` of type `void delegate()` to `void*`
+auto p2 = dg.ptr; // same as the old cast(void*) dg behavior
+-------
