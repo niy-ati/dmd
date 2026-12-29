@@ -1,0 +1,10 @@
+dmd now adds kernel32.lib as a default library when linking on Windows
+
+A normal Visual Studio project always has `kernel32.lib` on its default
+additional dependencies list. dmd invokes the Microsoft linker directly
+instead, so code calling an ordinary kernel32 API function (for example one
+pulled in via a real Windows header through ImportC) could hit an
+unresolved external unless something else on the link already happened to
+reference that library. It is now always passed to the linker as a
+`/DEFAULTLIB`, the same soft reference dmd already uses for user-supplied
+`-L/DEFAULTLIB:` libraries, so this is harmless even when unused.

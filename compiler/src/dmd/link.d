@@ -327,6 +327,11 @@ public int runLINK(bool verbose, ErrorSink eSink)
             if (driverParams.mscrtlib == "ucrtbase" || driverParams.mscrtlib == "vcruntime140")
                 cmdbuf.writestring(" legacy_stdio_definitions.lib");
 
+            // A plain Win32 API call (e.g. from ImportC) can go unresolved otherwise,
+            // kernel32.lib isn't on a bare link.exe invocation's default libs list.
+            if (!isMingwRuntime)
+                cmdbuf.writestring(" /DEFAULTLIB:kernel32.lib");
+
             if (const(char)* lflags = vsopt.linkOptions(target.isX86_64))
             {
                 cmdbuf.writeByte(' ');
