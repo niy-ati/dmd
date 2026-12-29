@@ -1,0 +1,13 @@
+An error is now issued for a `static`/`shared static` constructor or destructor with non-D linkage
+
+Module constructors and destructors are only ever called by druntime's own
+D runtime startup/shutdown, so a non-D linkage on one never did anything
+useful, dmd silently forced it back to D linkage anyway. This used to give
+a deprecation, it is now an error:
+
+-------
+extern(C)
+{
+    shared static this() {} // Error: `shared static` constructor can only be of D linkage
+}
+-------
