@@ -5003,7 +5003,7 @@ class Parser(AST, Lexer = dmd.lexer.Lexer) : Lexer
                 if (tpl)
                 {
                     if (storage_class & STC.override_)
-                        deprecation(loc, "a function template is not virtual so cannot be marked `override`");
+                        error(loc, "a function template is not virtual so cannot be marked `override`");
                     else if (storage_class & STC.abstract_)
                         error(loc, "a function template is not virtual so cannot be marked `abstract`");
 
